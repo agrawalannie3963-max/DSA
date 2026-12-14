@@ -95,3 +95,46 @@ while(j<n)
 return max;
     }
 };
+
+
+
+
+
+// int n=s.size();
+// int len=0;
+// int max=0;
+// for(int i=0;i<n;i++)
+// {
+//     for(int j=i+1;j<n-1;j++)
+//     {
+//         if(s[i]!=s[j])
+//         {
+//          len=j-i+1;
+//          if(len>max)
+//          {
+//             max=len;
+//          }
+//         }
+//         else
+//         {
+//             break;
+//         }
+//     }
+// }
+// return max;
+// }
+// };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
