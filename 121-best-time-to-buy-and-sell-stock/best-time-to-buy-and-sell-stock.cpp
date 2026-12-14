@@ -36,20 +36,65 @@ public:
 //     }
 // };
 
-int buy=INT_MAX;
-int profit=0;
+// int buy=INT_MAX;
+// int profit=0;
+// int n=prices.size();
+// for(int i=0;i<n;i++)
+// {
+//     if(prices[i]-buy>profit)
+//     {
+//         profit=prices[i]-buy;
+//     }
+//     if(prices[i]<buy)
+//     {
+//         buy=prices[i];
+//     }
+// }
+// return profit;
+// }
+// };
+
+
+
 int n=prices.size();
+int profit=0;
+int i=0;
+int j=i+1;
+int max=0;
 for(int i=0;i<n;i++)
 {
-    if(prices[i]-buy>profit)
+    for(int j=i+1;j<=n-1;j++)
     {
-        profit=prices[i]-buy;
+    if(prices[i]<prices[j] && i<j)
+    {
+        profit=prices[j]-prices[i];
+        if(profit>max)
+        {
+            max=profit;
+        }
     }
-    if(prices[i]<buy)
+    else
     {
-        buy=prices[i];
+        break;
+    }
     }
 }
-return profit;
+return max;
 }
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
