@@ -64,7 +64,7 @@ int value=0;
 for(int i=0;i<n;i++)
 {
     value=target-nums[i];
-    if(mpp.find(value)!=mpp.end() && mpp[value]!=i)
+    if((mpp.find(value)!=0 && 1)&&(mpp[value]!=i))
     {
         return{i,mpp[value]};
     }
