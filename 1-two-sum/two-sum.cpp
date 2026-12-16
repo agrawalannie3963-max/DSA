@@ -33,9 +33,29 @@ public:
 
 //     }
 // };
+// int n=nums.size();
+// unordered_map<int,int>mpp;
+// vector<int>ans;
+// for(int i=0;i<n;i++)
+// {
+//     mpp[nums[i]]=i;
+// }
+// int value=0;
+// for(int i=0;i<n;i++)
+// {
+//     value=target-nums[i];
+//     if(mpp.find(value)!=mpp.end() && mpp[value]!=i)
+//     {
+//         ans.push_back(i);
+//         ans.push_back(mpp[value]);
+//         break;
+//     }
+// }
+// return ans;
+// }
+// };
 int n=nums.size();
 unordered_map<int,int>mpp;
-vector<int>ans;
 for(int i=0;i<n;i++)
 {
     mpp[nums[i]]=i;
@@ -46,11 +66,9 @@ for(int i=0;i<n;i++)
     value=target-nums[i];
     if(mpp.find(value)!=mpp.end() && mpp[value]!=i)
     {
-        ans.push_back(i);
-        ans.push_back(mpp[value]);
-        break;
+        return{i,mpp[value]};
     }
 }
-return ans;
+return {};
 }
 };
