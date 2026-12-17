@@ -2,7 +2,7 @@ class Solution {
 public:
     int singleNumber(vector<int>& nums) {
         int n=nums.size();
-        map<int,int>mpp;
+        unordered_map<int,int>mpp;
         for(auto i:nums)
         {
             mpp[i]++;
