@@ -142,13 +142,12 @@ while(j<n)
         if(mpp[s[j]]==1)
         {
           mpp[s[j]]=0;
-          len++;
+          len=j-i+1;
           j++;
         }
         else
         {
           mpp[s[i]]=1;
-          len--;
           i++;
           
         }
