@@ -71,30 +71,31 @@ public:
 //     return max_len;
 // }
 //     };
-long long int i=0;
-long long int j=i;
-int count=0;
-int max=0;
-int n=s.size();
-vector<int>aux(128,0);
-while(j<n)
-{
-    aux[s[j]]++;
-    while(aux[s[j]]>1)
-        {
-            aux[s[i]]--;
-            i++;
-        }
-    int len=j-i+1;
-    if(len>max)
-    {
-        max=len;
-    }
-    j++;
-}
-return max;
-    }
-};
+// actual ans;
+// long long int i=0;
+// long long int j=i;
+// int count=0;
+// int max=0;
+// int n=s.size();
+// vector<int>aux(128,0);
+// while(j<n)
+// {
+//     aux[s[j]]++;
+//     while(aux[s[j]]>1)
+//         {
+//             aux[s[i]]--;
+//             i++;
+//         }
+//     int len=j-i+1;
+//     if(len>max)
+//     {
+//         max=len;
+//     }
+//     j++;
+// }
+// return max;
+//     }
+// };
 
 
 
@@ -124,6 +125,42 @@ return max;
 // return max;
 // }
 // };
+int n=s.size();
+map<int,int>mpp;
+for(int i=0;i<n;i++)
+{
+    mpp[s[i]]=1;
+}
+int i=0;
+int j=i;
+int len=0;
+int maxlen=0;
+while(j<n)
+{
+     if(mpp.find(s[j])!=mpp.end())
+     {
+        if(mpp[s[j]]==1)
+        {
+          mpp[s[j]]=0;
+          len++;
+          j++;
+        }
+        else
+        {
+          mpp[s[i]]=1;
+          len--;
+          i++;
+          
+        }
+        if(len>maxlen)
+        {
+            maxlen=len;
+        }
+     }
+}
+return maxlen;
+    }
+};
 
 
 
