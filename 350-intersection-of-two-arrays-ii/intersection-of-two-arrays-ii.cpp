@@ -1,80 +1,74 @@
 class Solution {
 public:
     vector<int> intersect(vector<int>& nums1, vector<int>& nums2) {
-//         int i=0;
-//         int j=0;
-//         int len1=nums1.size();
-//         int len2=nums2.size();
-//         sort(nums1.begin(),nums1.end());
-//         sort(nums2.begin(),nums2.end());
-//         vector<int>aux;
-//         while((i<len1)&&(j<len2))
+//         int n=nums1.size();
+// int n1=nums2.size();
+// map<int,int>mpp;
+// map<int,int>mpp1;
+// vector<int>ans;
+// for(auto i:nums1)
+// {
+//    mpp[i]++;
+// }
+// for(auto j:nums2)
+// {
+//     mpp1[j]++;
+// }
+// if(len1>=len)
+// {
+// for(auto i:mpp1)
+// {
+//     int key=i.first;
+//     if(mpp.find(key)!=mpp.end())
+//     {
+//         value=i.second-mpp[i.first];
+//         if(i.second>mpp[i.first])
 //         {
-//         if(nums1[i]<nums2[j])
-//         {
-//         i++;
-//         }     
-//         else if(nums1[i]>nums2[j])
-//         {
-//             j++;
-//         }
-//         else if(nums1[i]==nums2[j])
-//         {
-//             aux.push_back(nums1[i]);
-//             i++;
-//             j++;
-//         }
-//         }  
-//         return aux;
-
+//         ans.push_back(key);
+//         ans.push_back(key);
+        
+        
 //     }
-// };
-
-
-
-
-
-
-
-
-
-int len1=nums1.size();
-int len2=nums2.size();
-sort(nums1.begin(),nums1.end());
-sort(nums2.begin(),nums2.end());
+// }
+// }
+// if(len>len1)
+//     {
+//         for(auto j:mpp)
+//         {
+//             int key1=j.first;
+//           if(mpp1.find(key1)!=mpp1.end())
+//          {
+//         //   if(j.second>=mpp1[j.first])
+//         //   {
+//              ans.push_back(key1);
+//             //  j.second=0;
+//             //  mpp1[j.first]=0;
+//         //   }
+//          }
+//         }
+//     }
+int n=nums1.size();
+int n1=nums2.size();
 vector<int>aux;
-int i=0;
-int j=0;
-while(i<len1 && j<len2)
+map<int,int>mpp;
+for(auto i:nums1)
 {
-    if(nums1[i]<nums2[j])
+    mpp[i]++;
+}
+for(int j=0;j<n1;j++)
+{
+    if(mpp.find(nums2[j])!=mpp.end())
     {
-        i++;
-    }
-    else if(nums1[i]>nums2[j])
-    {
-        j++;
-    }
-    else
-    {
-        aux.push_back(nums1[i]);
-        i++;
-        j++;
+        if(mpp[nums2[j]]>=1)
+        {
+            aux.push_back(nums2[j]);
+            mpp[nums2[j]] = mpp[nums2[j]]-1;
+        }
     }
 }
 return aux;
-}
+    }
 };
-
-
-
-
-
-
-
-
-
-
 
 
 
