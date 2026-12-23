@@ -34,8 +34,8 @@ public:
 
 int n=s.size();
 int n1=t.size();
-map<char,int>mpp;
-map<char,int>mpp1;
+unordered_map<char,int>mpp;
+unordered_map<char,int>mpp1;
 for(auto i:s)
 {
     mpp[i]++;
