@@ -40,73 +40,57 @@ public:
             
 
     //     };
-//         int n=nums.size();
-//         map<int,int>mpp;
-//         int j=0;
-//         int running_sum=0;
-//         int count=0;
-//         int max=0;
-//         int iwant;
-//         for(int j=0;j<n;j++)
-//         {
-//             if(mpp.find(nums[j])!=mpp.end())
-//             {
-//                 mpp[nums[j]]++;
-//             }
-//             else
-//             {
-                
-//                mpp[nums[j]]++;
-//             }
-//             running_sum=running_sum+nums[j];
-//             if(running_sum==k)
-//             {
-//                 count++;
-//             }
-//             iwant=running_sum-k;
-//             if(mpp.find(iwant)!=mpp.end())
-//             {
-//                  count=count+mpp[iwant];
-//             }
+        int n=nums.size();
+        map<int,int>mpp;
+        int running_sum=0;
+        int count=0;
+        int max=0;
+        int iwant;
+        for(int j=0;j<n;j++)
+        { 
             
-//             // if(iwant==0)
-//             // {
-//             //     count++;
-//             // }
-//             if(count>max)
-//             {
-//                 max=count;
-//             }
-//         }
-
-//         return count;
-//     }
-// };
-int n=nums.size();
-int sum=0;
-int count=0;
-for(int m=0;m<n;m++)
-{
-    if(nums[m]==k)
-    {
-        count++;
-    }
-}
-for(int i=0;i<n;i++)
-{
-    sum=sum+nums[i];
-    for(int j=i+1;j<=n-1;j++)
-    {
-        sum=sum+nums[j];
-        if(sum==k)
-        {
-            count++;
-            // sum=0;
-            // break;
+            running_sum=running_sum+nums[j];
+            if(running_sum==k)
+            {
+                count++;
+            }
+            iwant=running_sum-k;
+            if(mpp.find(iwant)!=mpp.end())
+            {
+                 count=count+mpp[iwant];
+            }
+            
+               mpp[running_sum]++;
         }
-    }
-    sum=0;
-}
-return count;
+
+        return count;
     }
 };
+// int n=nums.size();
+// int sum=0;
+// int count=0;
+// for(int m=0;m<n;m++)
+// {
+//     if(nums[m]==k)
+//     {
+//         count++;
+//     }
+// }
+// for(int i=0;i<n;i++)
+// {
+//     sum=sum+nums[i];
+//     for(int j=i+1;j<=n-1;j++)
+//     {
+//         sum=sum+nums[j];
+//         if(sum==k)
+//         {
+//             count++;
+//             // sum=0;
+//             // break;
+//         }
+//     }
+//     sum=0;
+// }
+// return count;
+//     }
+// };
