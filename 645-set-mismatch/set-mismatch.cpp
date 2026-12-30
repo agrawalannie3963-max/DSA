@@ -19,7 +19,7 @@ public:
         int j=1;
         for(j=1;j<=n;j++)
         {
-            if(mpp[j]==0)
+            if(mpp.find(j)==mpp.end())
             {
                 aux.push_back(j);
             }
